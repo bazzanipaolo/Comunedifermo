@@ -837,6 +837,11 @@ select = i => { baseSelect(i); if (i < 0 || !graph || !graph.gov) return; const 
 const baseReader = openReader;
 openReader = i => { if (!graph.gov) return baseReader(i); const n = graph.nodes[i];
   $('content').innerHTML = '<h2>' + esc(n.label) + '</h2><p>' + (n.type === 'c' ? n.ts.map(j => esc(graph.nodes[j].label)).join('<br>') : 'Cerca questa voce sul sito ufficiale.') + '</p><a target="_blank" rel="noopener" href="' + UFF + '">Apri comune.fermo.it ↗</a>';
+  const ta = document.createElement('textarea'); ta.placeholder = 'I tuoi appunti (restano nel tuo browser)';
+  ta.style.cssText = 'display:block;width:100%;min-height:110px;margin-top:14px;box-sizing:border-box;font:16px system-ui';
+  const k = keyOfNode(n); ta.value = (lib.notes[k] || {}).note || '';
+  ta.oninput = () => { lib.notes[k] = Object.assign(lib.notes[k] || {}, { note: ta.value }); saveLib(); };
+  $('content').appendChild(ta);
   $('reader').style.display = 'flex'; };
 const baseRebuild = rebuild;
 rebuild = keepView => {
